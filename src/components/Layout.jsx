@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import logo from '../assets/logo.png'
 import { useAuth } from '../lib/auth.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import {
   IconDashboard, IconFlag, IconPhone, IconShieldCheck, IconMessage,
   IconActivity, IconTag, IconSearch, IconLogout, IconMenu, IconClose,
@@ -109,6 +110,7 @@ export default function Layout({ route, navigate, search, setSearch, children })
               />
             </div>
           )}
+          <ThemeToggle className={typeof search === 'string' ? '' : 'ml-auto'} />
           <div className="avatar" title={user?.username}>{initials}</div>
         </header>
         <main className="content">{children}</main>

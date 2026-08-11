@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ThemeProvider } from './lib/theme.jsx'
 import { AuthProvider, useAuth, useHashRoute } from './lib/auth.jsx'
 import Layout from './components/Layout.jsx'
 import Login from './pages/Login.jsx'
@@ -47,8 +48,10 @@ function Gate() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Gate />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Gate />
+      </AuthProvider>
+    </ThemeProvider>
   )
 }

@@ -23,10 +23,10 @@ function catList(arr = []) {
   })
 }
 function statutList(arr = []) {
-  const colorFor = { en_attente: 'var(--risk-mid)', valide: 'var(--risk-low)', conteste: 'var(--info)', rejete: '#97a2b5' }
+  const colorFor = { en_attente: 'var(--risk-mid)', valide: 'var(--risk-low)', conteste: 'var(--info)', rejete: 'var(--text-faint)' }
   return arr.map((o) => {
     const code = pick(o, ['statut', 'statut__code', 'code', 'label'])
-    return { label: STATUT[code]?.label || code || '—', value: val(o), color: colorFor[code] || '#97a2b5', code }
+    return { label: STATUT[code]?.label || code || '—', value: val(o), color: colorFor[code] || 'var(--text-faint)', code }
   })
 }
 function topNums(arr = []) {
@@ -37,9 +37,9 @@ function topNums(arr = []) {
   }))
 }
 
-const KPI = ({ icon: Icon, value, label, tint, iconBg, iconColor, trend }) => (
-  <div className="kpi" style={{ '--tint': tint }}>
-    <div className="kpi-icon" style={{ background: iconBg, color: iconColor }}>
+const KPI = ({ icon: Icon, value, label, tone, trend }) => (
+  <div className="kpi" data-tone={tone}>
+    <div className="kpi-icon">
       <Icon />
     </div>
     <div className="kpi-val">{value}</div>
@@ -93,33 +93,25 @@ export default function Dashboard() {
           icon={IconFlag}
           value={fmtNum(data.total_signalements)}
           label="Signalements reçus"
-          tint="rgba(30,203,133,.10)"
-          iconBg="var(--emerald-50)"
-          iconColor="var(--emerald-600)"
+          tone="emerald"
         />
         <KPI
           icon={IconPhone}
           value={fmtNum(data.total_numeros_suivis)}
           label="Numéros suivis"
-          tint="rgba(27,42,74,.08)"
-          iconBg="#e9edf5"
-          iconColor="var(--navy-700)"
+          tone="navy"
         />
         <KPI
           icon={IconActivity}
           value={fmtNum(data.total_analyses)}
           label="Analyses effectuées"
-          tint="rgba(47,125,225,.10)"
-          iconBg="var(--info-bg)"
-          iconColor="var(--info)"
+          tone="info"
         />
         <KPI
           icon={IconShieldCheck}
           value={fmtNum(enAttente)}
           label="En attente de modération"
-          tint="rgba(232,151,26,.12)"
-          iconBg="var(--risk-mid-bg)"
-          iconColor="var(--risk-mid)"
+          tone="amber"
         />
       </div>
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import logo from '../assets/logo.png'
 import { useAuth } from '../lib/auth.jsx'
+import ThemeToggle from '../components/ThemeToggle.jsx'
 import { IconUser, IconLock, IconAlert } from '../lib/icons.jsx'
 
 export default function Login() {
@@ -29,6 +30,9 @@ export default function Login() {
 
   return (
     <div className="login-wrap">
+      <div className="login-theme-toggle">
+        <ThemeToggle />
+      </div>
       <div className="login-hero">
         <div className="brand-lockup">
           <span className="login-logo">
